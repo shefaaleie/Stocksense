@@ -5,7 +5,8 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import com.stocksense.entity.CategoryEntity;
+import com.stocksense.dto.CategoryRequestDTO;
+import com.stocksense.dto.CategoryResponseDTO;
 import com.stocksense.service.CategoryService;
 
 @RestController
@@ -16,22 +17,22 @@ public class CategoryController {
 	private CategoryService categoryService;
 
 	@PostMapping("create")
-	public CategoryEntity createCategory(@RequestBody CategoryEntity category) {
+	public CategoryResponseDTO createCategory(@RequestBody CategoryRequestDTO category) {
 		return categoryService.addCategory(category);
 	}
 
 	@GetMapping("getAll")
-	public List<CategoryEntity> getAllCategories() {
+	public List<CategoryResponseDTO> getAllCategories() {
 		return categoryService.getAllCategory();
 	}
 	
 	@GetMapping("{id}")
-	public CategoryEntity getCategoryById(@PathVariable Long id) {
+	public CategoryResponseDTO getCategoryById(@PathVariable Long id) {
 		return categoryService.getCategoryById(id);
 	}
 	
 	@PutMapping("{id}")
-	public CategoryEntity updateCategory(@PathVariable Long id,@RequestBody CategoryEntity category) {
+	public CategoryResponseDTO updateCategory(@PathVariable Long id,@RequestBody CategoryRequestDTO category) {
 		return categoryService.updateCategory(id, category);
 	}
 	
