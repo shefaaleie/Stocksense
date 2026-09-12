@@ -22,4 +22,6 @@ public class ProductResponseDTO {
     private int currentStock;
 
     private ProductStatus status;
+    
+    private String stockStatus;
 }

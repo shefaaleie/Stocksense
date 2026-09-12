@@ -35,6 +35,16 @@ public class ProductMapper {
         response.setPrice(entity.getPrice());
         response.setCurrentStock(entity.getCurrentStock());
         response.setStatus(entity.getStatus());
+        
+        if(response.getCurrentStock()>10) {
+        	response.setStockStatus("IN STOCK");
+        }else if(response.getCurrentStock()>=1 && response.getCurrentStock()<=10) {
+        	response.setStockStatus("LOW STOCK");
+
+        }else if(response.getCurrentStock()==0) {
+        	response.setStockStatus("OUT OF STOCK");
+
+        }
 
         return response;
     }
