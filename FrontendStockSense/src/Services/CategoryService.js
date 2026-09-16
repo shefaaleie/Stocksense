@@ -6,4 +6,8 @@ export const getCategories = () => {
   return axios.get(`${Base_url}/getAll`);
 }
 
+export const createCategory=(requestBody)=>{
+    return axios.post(`${Base_url}/create`,requestBody)
+}
+
 

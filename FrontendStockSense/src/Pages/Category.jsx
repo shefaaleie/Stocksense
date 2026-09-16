@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react"
 import { getCategories } from "../Services/CategoryService";
-import {Link} from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
+import Toast from "../Components/Toast";
 
 const Category = () => {
 
+    const location = useLocation()
 
     const [categories, setCategories] = useState([])
 
@@ -36,6 +38,9 @@ const Category = () => {
 
         <div className="min-h-screen bg-slate-50 p-6 md:p-10">
 
+            {location.state?.message && (
+                <Toast message={location.state.message} />
+            )}
             {/* Header */}
             <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
