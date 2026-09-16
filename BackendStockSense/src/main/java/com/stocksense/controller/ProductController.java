@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import com.stocksense.dto.ProductRequestDTO;
 import com.stocksense.dto.ProductResponseDTO;
 import com.stocksense.service.ProductService;
-
+@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("api/product")
 public class ProductController {
