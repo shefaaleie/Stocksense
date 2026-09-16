@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react"
 import { getCategories } from "../Services/CategoryService";
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Toast from "../Components/Toast";
 
 const Category = () => {
 
     const location = useLocation()
+    const navigate = useNavigate();
+
+    const [toastMessage, setToastMessage] = useState('');
 
     const [categories, setCategories] = useState([])
 
@@ -21,6 +24,18 @@ const Category = () => {
     useEffect(() => {
         fetchCategories()
     }, []);
+
+    useEffect(() => {
+        if (location.state?.message) {
+            setToastMessage(location.state.message);
+
+            navigate(location.pathname, {
+                replace: true,
+                state: null
+            });
+        }
+    }, [location, navigate]);
+
 
     const totalCategories = categories.length
 
@@ -38,8 +53,8 @@ const Category = () => {
 
         <div className="min-h-screen bg-slate-50 p-6 md:p-10">
 
-            {location.state?.message && (
-                <Toast message={location.state.message} />
+            {toastMessage && (
+                <Toast message={toastMessage} />
             )}
             {/* Header */}
             <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
