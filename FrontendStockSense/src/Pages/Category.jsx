@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { getCategories } from "../Services/CategoryService";
+import { deleteCategory, getCategories } from "../Services/CategoryService";
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Toast from "../Components/Toast";
 
@@ -46,6 +46,33 @@ const Category = () => {
     const inActiveCategories = categories.filter(
         (category) => category.status === "INACTIVE"
     ).length;
+
+
+
+    //delete 
+
+    const onDelete = async (id) => {
+
+        const confirmed=window.confirm(
+            "Are You sure you want to delete this category?"
+        )
+        
+
+        if(!confirmed){
+            return ;
+        }
+        await deleteCategory(id)
+
+        // console.log(response);
+
+
+        setCategories(
+            categories.filter((category) => category.categoryId !== id)
+        );
+
+
+
+    }
 
 
 
@@ -101,11 +128,11 @@ const Category = () => {
                 </div>
 
                 <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                    <p className="text-sm font-medium text-slate-500">
+                    <p className="text-sm font-medium text-red-600">
                         Inactive Categories
                     </p>
 
-                    <h2 className="mt-3 text-3xl font-bold text-slate-700">
+                    <h2 className="mt-3 text-3xl font-bold text-red-600">
                         {inActiveCategories}
                     </h2>
                 </div>
@@ -168,17 +195,31 @@ const Category = () => {
                                     </td>
 
                                     <td className="px-6 py-4">
-                                        <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700">
+                                        <span
+                                            className={
+                                                category.status === "ACTIVE"
+                                                    ? "rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700"
+                                                    : "rounded-full bg-red-100 px-3 py-1 text-xs font-medium text-red-700"
+                                            }
+                                        >
                                             {category.status}
                                         </span>
                                     </td>
 
                                     <td className="px-6 py-4 text-right">
-                                        <button className="mr-3 text-sm font-medium text-blue-600 hover:text-blue-800">
+                                        <Link to={`/categories/edit/${category.categoryId}`} className="mr-3 text-sm font-medium text-blue-600 hover:text-blue-800">
                                             Edit
-                                        </button>
+                                        </Link>
 
-                                        <button className="text-sm font-medium text-red-600 hover:text-red-800">
+                                        {/* // <button className="mr-3 text-sm font-medium text-blue-600 hover:text-blue-800">
+                                        //     Edit
+                                        // </button> */}
+
+                                        <button onClick={() => {
+                                            onDelete(category.categoryId)
+                                        }}
+
+                                            className="text-sm font-medium text-red-600 hover:text-red-800">
                                             Delete
                                         </button>
                                     </td>

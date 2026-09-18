@@ -1,33 +1,72 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
-import { createCategory } from "../Services/CategoryService"
+import { createCategory, getCategoryById, updateCategory } from "../Services/CategoryService"
+import { useParams } from "react-router-dom"
 
 
 const CreateCategory = () => {
-
+    const { id } = useParams();
     const navigate = useNavigate();
 
     const [categoryName, setCategoryName] = useState('')
     const [status, setStatus] = useState('ACTIVE')
 
-   
+
+    // console.log(id);
+
+    //create
+
     const requestBody = {
         categoryName: categoryName,
         status: status
     };
+
+
     const formSubmitted = async (e) => {
         e.preventDefault();
         // console.log('clicked', categoryName, status);
 
-        await createCategory(requestBody);
-       
-        navigate('/categories',{
-            state:{
-                message:"Category successfully created!"
-            }
-        })
+
+        if (id) {
+            await updateCategory(id,requestBody);
+
+            navigate('/categories', {
+                state: {
+                    message: "Category successfully Updated!"
+                }
+            })
+        } else {
+            await createCategory(requestBody);
+
+            navigate('/categories', {
+                state: {
+                    message: "Category successfully created!"
+                }
+            })
+        }
+
+
+
+
 
     }
+
+    //edit
+
+
+    useEffect(() => {
+
+        if (id) {
+            getCategoryById(id).then((response) => {
+                console.log(response.data)
+                setCategoryName(response.data.categoryName)
+                setStatus(response.data.status)
+            })
+        }
+    }, [id]);
+
+
+
 
     return (
         <div className="min-h-screen bg-slate-50 p-6 md:p-10">
@@ -53,7 +92,7 @@ const CreateCategory = () => {
             {/* Form */}
             <div className="w-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
 
-               
+
                 <form onSubmit={formSubmitted}>
 
                     {/* Category Name */}
@@ -98,21 +137,41 @@ const CreateCategory = () => {
                     {/* Buttons */}
                     <div className="flex justify-end gap-3">
 
-                        <button
-                            type="button"
-                            className="rounded-xl border border-slate-300 px-5 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
-                        >
+
+
+                        <Link to='/categories' className="rounded-xl border border-slate-300 px-5 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-50">
                             Cancel
-                        </button>
+                        </Link>
 
-                        <button onClick={() => {
+                        {
 
-                        }}
-                            type="submit"
-                            className="rounded-xl bg-slate-800 px-5 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-slate-700"
-                        >
-                            Create Category
-                        </button>
+
+                            id ? (
+
+                                <button onClick={() => {
+
+                                }}
+                                    type="submit"
+                                    className="rounded-xl bg-slate-800 px-5 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-slate-700"
+                                >
+                                    Update Category
+                                </button>
+                            ) : (
+
+                                <button onClick={() => {
+
+                                }}
+                                    type="submit"
+                                    className="rounded-xl bg-slate-800 px-5 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-slate-700"
+                                >
+                                    Create Category
+                                </button>
+                            )
+                        }
+
+
+
+
 
                     </div>
 

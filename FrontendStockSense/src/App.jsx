@@ -15,6 +15,7 @@ const App = () => {
           <Route index element={<Dashboard />} />
           <Route path="categories" element={<Category />} />
           <Route path="categories/create" element={<CategoryForm />} />
+          <Route path="categories/edit/:id" element={<CategoryForm />} />
         </Route>
 
       </Routes>

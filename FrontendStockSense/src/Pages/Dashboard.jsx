@@ -97,7 +97,7 @@ const Dashboard = () => {
             <div className="mb-8">
 
                 <h1 className="text-3xl font-bold text-slate-800">
-                    StockSense Dashboard
+                    Dashboard
                 </h1>
 
                 <p className="mt-2 text-sm text-slate-500">
