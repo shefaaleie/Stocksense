@@ -3,6 +3,8 @@ import Category from './Pages/Category'
 import { Routes, Route } from "react-router-dom";
 import Layout from './Components/Layout';
 import CategoryForm from './Pages/CategoryForm';
+import Product from './Pages/Products';
+import ProductForm from './Pages/ProductForm';
 
 const App = () => {
   return (
@@ -16,6 +18,9 @@ const App = () => {
           <Route path="categories" element={<Category />} />
           <Route path="categories/create" element={<CategoryForm />} />
           <Route path="categories/edit/:id" element={<CategoryForm />} />
+          <Route path="products" element={<Product />} />
+          <Route path="products/create" element={<ProductForm />} />
+          <Route path="products/edit/:id" element={<ProductForm />} />
         </Route>
 
       </Routes>

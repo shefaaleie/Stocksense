@@ -73,6 +73,7 @@ public class ProductService {
 	public boolean deleteProduct(Long id) {
 		boolean isProduct=productRepo.existsById(id);
 		if(isProduct) {
+			productRepo.deleteById(id);
 			return true;
 		}
 		return false;
