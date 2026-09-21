@@ -5,6 +5,7 @@ import Layout from './Components/Layout';
 import CategoryForm from './Pages/CategoryForm';
 import Product from './Pages/Products';
 import ProductForm from './Pages/ProductForm';
+import StockIn from './Pages/StockIn';
 
 const App = () => {
   return (
@@ -21,6 +22,7 @@ const App = () => {
           <Route path="products" element={<Product />} />
           <Route path="products/create" element={<ProductForm />} />
           <Route path="products/edit/:id" element={<ProductForm />} />
+          <Route path="stock-in" element={<StockIn/>} />
         </Route>
 
       </Routes>

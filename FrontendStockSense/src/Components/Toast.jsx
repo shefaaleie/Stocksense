@@ -1,24 +1,18 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
-const Toast = ({ message }) => {
-
-    const [visible, setVisible] = useState(true)
+const Toast = ({ message, onClose }) => {
 
     useEffect(() => {
 
         const timer = setTimeout(() => {
-            setVisible(false)
-        }, 3000)
+            onClose();
+        }, 3000);
 
         return () => {
-            clearTimeout(timer)
-        }
+            clearTimeout(timer);
+        };
 
-    }, [])
-
-if (!visible) {
-    return null;
-}
+    }, [message, onClose]);
 
     return (
         <div className="fixed right-6 top-6 z-50 rounded-xl border border-green-200 bg-green-50 px-5 py-4 shadow-lg">
@@ -26,7 +20,7 @@ if (!visible) {
                 ✓ {message}
             </p>
         </div>
-    )
-}
+    );
+};
 
-export default Toast
+export default Toast;
