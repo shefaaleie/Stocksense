@@ -7,6 +7,7 @@ import Product from './Pages/Products';
 import ProductForm from './Pages/ProductForm';
 import StockIn from './Pages/StockIn';
 import StockOut from './Pages/StockOut';
+import StockHistory from './Pages/StockHistory';
 
 const App = () => {
   return (
@@ -25,6 +26,7 @@ const App = () => {
           <Route path="products/edit/:id" element={<ProductForm />} />
           <Route path="stock-in" element={<StockIn/>} />
           <Route path="stock-out" element={<StockOut/>} />
+          <Route path="stock-history" element={<StockHistory />} />
         </Route>
 
       </Routes>

@@ -1,5 +1,5 @@
 import {
-    LayoutDashboard, FolderTree,
+    LayoutDashboard, FolderTree,History,
     Package,
     PackagePlus,
     PackageMinus,
@@ -38,6 +38,11 @@ const Sidebar = () => {
             name: "Stock Out",
             path: "/stock-out",
             icon: <PackageMinus />,
+        }, 
+        {
+            name: "Stock History",
+            path: "/stock-history",
+            icon: <History/>,
         },
         {
             name: "Sales",
