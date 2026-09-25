@@ -8,6 +8,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.stocksense.dto.ProductSalesAnalysisDTO;
 import com.stocksense.dto.SaleItemRequestDTO;
 import com.stocksense.dto.SaleRequestDTO;
 import com.stocksense.dto.SaleResponseDTO;
@@ -125,6 +126,13 @@ public class SaleService {
 	                );
 
 	        return saleMapper.toResponseDTO(sale);
+	    }
+	    
+	    public List<ProductSalesAnalysisDTO> getProductWiseSales(
+	            LocalDate from,
+	            LocalDate to) {
+
+	        return saleItemRepo.getProductWiseSales(from, to);
 	    }
 	    
 }
