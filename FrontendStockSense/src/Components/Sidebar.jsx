@@ -50,8 +50,8 @@ const Sidebar = () => {
             icon: <ShoppingCart />,
         },
         {
-            name: "Analytics",
-            path: "/analytics",
+            name: "Sale Analytics",
+            path: "/sales-analytics",
             icon: <ChartNoAxesCombined />,
         },
     ];
