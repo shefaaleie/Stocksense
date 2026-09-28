@@ -1,10 +1,11 @@
 import {
-    LayoutDashboard, FolderTree,History,
+    LayoutDashboard, FolderTree, History,
     Package,
     PackagePlus,
     PackageMinus,
     ShoppingCart,
-    ChartNoAxesCombined
+    ChartNoAxesCombined,
+    ReceiptText
 } from 'lucide-react';
 
 import { Link, useLocation } from "react-router-dom";
@@ -38,11 +39,11 @@ const Sidebar = () => {
             name: "Stock Out",
             path: "/stock-out",
             icon: <PackageMinus />,
-        }, 
+        },
         {
             name: "Stock History",
             path: "/stock-history",
-            icon: <History/>,
+            icon: <History />,
         },
         {
             name: "Sales",
@@ -53,6 +54,11 @@ const Sidebar = () => {
             name: "Sale Analytics",
             path: "/sales-analytics",
             icon: <ChartNoAxesCombined />,
+        },
+        {
+            name: "Sales History",
+            path: "/sales-history",
+            icon: <ReceiptText />,
         },
     ];
     return (

@@ -10,6 +10,7 @@ import StockOut from './Pages/StockOut';
 import StockHistory from './Pages/StockHistory';
 import SalesAnalytics from './Pages/SalesAnalytics';
 import CreateSale from './Pages/CreateSale';
+import SalesHistory from "./Pages/SalesHistory";
 
 const App = () => {
   return (
@@ -31,6 +32,7 @@ const App = () => {
           <Route path="stock-history" element={<StockHistory />} />
           <Route path="/sales-analytics" element={<SalesAnalytics />} />
           <Route path="/sales" element={<CreateSale />} />
+          <Route path="/sales-history" element={<SalesHistory />} />
         </Route>
 
       </Routes>

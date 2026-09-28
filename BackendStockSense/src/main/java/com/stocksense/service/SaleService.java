@@ -21,6 +21,10 @@ import com.stocksense.repository.SaleItemRepo;
 import com.stocksense.repository.SaleRepo;
 
 import jakarta.transaction.Transactional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 
 @Service
 public class SaleService {
@@ -109,13 +113,19 @@ public class SaleService {
 	    }
 	    
 	    
-	    public List<SaleResponseDTO> getAllSales() {
+	    public Page<SaleResponseDTO> getAllSales(
+	            int page,
+	            int size) {
 
-	        List<SaleEntity> sales = saleRepo.findAll();
+	        Pageable pageable = PageRequest.of(
+	                page,
+	                size,
+	                Sort.by("saleId").descending()
+	        );
 
-	        return sales.stream()
-	                .map(saleMapper::toResponseDTO)
-	                .toList();
+	        Page<SaleEntity> sales = saleRepo.findAll(pageable);
+
+	        return sales.map(saleMapper::toResponseDTO);
 	    }
 
 	    public SaleResponseDTO getSaleById(Long id) {
