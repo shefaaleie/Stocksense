@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { getAllProducts } from "../Services/ProductService";
 import { useEffect, useState } from "react";
-import { createStock } from "../Services/StockTransactionService";
+import { createStock, getAllTransactions } from "../Services/StockTransactionService";
 import Toast from "../Components/Toast";
 
 const StockOut = () => {
@@ -13,6 +13,7 @@ const StockOut = () => {
     const [productForStock, setProductForStock] = useState('')
     const [quantity, setQuantity] = useState('')
     const [toastMessage, setToastMessage] = useState("");
+    // const [availableStock, setAvailableStock] = useState("");
 
     const getProducts = async () => {
 
@@ -21,6 +22,9 @@ const StockOut = () => {
         setProduct(response.data)
     }
 
+    const selectedProduct = product.find(
+        (p) => p.productId === Number(productForStock)
+    );
     useEffect(() => {
 
         getProducts()
@@ -105,6 +109,7 @@ const StockOut = () => {
                     </div>
 
                     {/* Available Stock */}
+                    {/* Available Stock */}
                     <div className="mb-6">
                         <label className="mb-2 block text-sm font-medium text-slate-700">
                             Available Stock
@@ -112,7 +117,7 @@ const StockOut = () => {
 
                         <div className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
                             <span className="text-sm font-semibold text-slate-700">
-                                124
+                                {selectedProduct ? selectedProduct.currentStock : 0}
                             </span>
                         </div>
                     </div>

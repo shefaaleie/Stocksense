@@ -29,24 +29,68 @@ const CreateSale = () => {
         (product) => product.productId === Number(productId)
     );
 
-    const handleAddItem = () => {
 
+    //handling itemsss
+    const handleAddItem = () => {
         if (!selectedProduct) {
             return;
         }
 
-        const newItem = {
-            productId: selectedProduct.productId,
-            productName: selectedProduct.productName,
-            quantity: Number(quantity),
-            sellingPrice: Number(sellingPrice),
-            currentStock: selectedProduct.currentStock
-        };
+        const requestedQuantity = Number(quantity);
 
-        console.log(newItem);
+        const existingItem = saleItems.find(
+            (item) => item.productId === selectedProduct.productId
+        );
 
-        setSaleItems([...saleItems, newItem]);
+        const currentBillQuantity = existingItem
+            ? existingItem.quantity
+            : 0;
 
+        const totalQuantity = currentBillQuantity + requestedQuantity;
+
+        // Check against actual available stock
+        if (totalQuantity > selectedProduct.currentStock) {
+            console.error(
+                `Not enough stock for ${selectedProduct.productName}. ` +
+                `Available stock for this bill: ${selectedProduct.currentStock - currentBillQuantity
+                }`
+            );
+
+            return;
+        }
+
+        // Product already exists in current sale
+        if (existingItem) {
+
+            const updatedItems = saleItems.map((item) => {
+
+                if (item.productId === selectedProduct.productId) {
+                    return {
+                        ...item,
+                        quantity: totalQuantity
+                    };
+                }
+
+                return item;
+            });
+
+            setSaleItems(updatedItems);
+
+        } else {
+
+            // Product does not exist in current sale
+            const newItem = {
+                productId: selectedProduct.productId,
+                productName: selectedProduct.productName,
+                quantity: requestedQuantity,
+                sellingPrice: Number(sellingPrice),
+                currentStock: selectedProduct.currentStock
+            };
+
+            setSaleItems([...saleItems, newItem]);
+        }
+
+        // Reset product selection
         setProductId("");
         setQuantity(1);
         setSellingPrice("");
@@ -168,7 +212,10 @@ const CreateSale = () => {
                             <p className="mt-2 text-xs text-slate-500">
                                 Available Stock:{" "}
                                 <span className="font-medium text-slate-700">
-                                    {selectedProduct.currentStock}
+                                    {selectedProduct.currentStock -
+                                        (saleItems.find(
+                                            (item) => item.productId === selectedProduct.productId
+                                        )?.quantity || 0)}
                                 </span>
                             </p>
                         )}
