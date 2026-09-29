@@ -9,8 +9,11 @@ import {
     YAxis,
     CartesianGrid,
     Tooltip,
-    ResponsiveContainer
+    ResponsiveContainer,
+    BarChart,
+Bar,
 } from "recharts";
+import { getProductWiseSales } from "../Services/SaleService";
 
 const SalesAnalytics = () => {
 
@@ -49,10 +52,21 @@ const SalesAnalytics = () => {
 
     const [dailySales, setDailySales] = useState([]);
 
+    const today = new Date();
+
+    const formattedToday =
+        today.getFullYear() +
+        "-" +
+        String(today.getMonth() + 1).padStart(2, "0") +
+        "-" +
+        String(today.getDate()).padStart(2, "0");
+
     const [from, setFrom] = useState("2026-09-01");
-    const [to, setTo] = useState("2026-09-25");
+    const [to, setTo] = useState(formattedToday);
+
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
+    const [productSales, setProductSales] = useState([]);
 
     const loadAnalytics = async () => {
 
@@ -62,7 +76,11 @@ const SalesAnalytics = () => {
 
             const summaryResponse = await getSalesSummary(from, to);
             const dailyResponse = await getDailySalesSummary(from, to);
+            const productResponse = await getProductWiseSales(from, to);
 
+            console.log(productResponse.data);
+
+            setProductSales(productResponse.data);
             setSummary(summaryResponse.data);
             setDailySales(dailyResponse.data);
 
@@ -392,6 +410,125 @@ const SalesAnalytics = () => {
                 </div>
 
             </div>
+
+            <div className="mt-8 rounded-xl bg-white p-6 shadow-sm">
+
+                <div className="mb-5">
+                    <h2 className="text-lg font-semibold text-slate-800">
+                        Product-wise Sales
+                    </h2>
+
+                    <p className="mt-1 text-sm text-slate-500">
+                        Sales performance by product for the selected date range
+                    </p>
+                </div>
+
+                <div className="overflow-x-auto">
+
+                    <table className="w-full text-sm">
+
+                        <thead>
+                            <tr className="border-b border-slate-200 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
+
+                                <th className="px-4 py-3">
+                                    Product
+                                </th>
+
+                                <th className="px-4 py-3 text-right">
+                                    Units Sold
+                                </th>
+
+                                <th className="px-4 py-3 text-right">
+                                    Revenue
+                                </th>
+
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {productSales.length > 0 ? (
+                                productSales.map((product) => (
+                                    <tr
+                                        key={product.productId}
+                                        className="border-b border-slate-100"
+                                    >
+                                        <td className="px-4 py-4 font-medium text-slate-700">
+                                            {product.productName}
+                                        </td>
+
+                                        <td className="px-4 py-4 text-right text-slate-600">
+                                            {product.totalQuantitySold}
+                                        </td>
+
+                                        <td className="px-4 py-4 text-right font-medium text-slate-700">
+                                            ₹{product.totalRevenue.toLocaleString()}
+                                        </td>
+                                    </tr>
+                                ))
+                            ) : (
+                                <tr>
+                                    <td
+                                        colSpan="3"
+                                        className="px-4 py-10 text-center text-sm text-slate-500"
+                                    >
+                                        No product sales found for the selected date range.
+                                    </td>
+                                </tr>
+                            )}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <div className="mt-8 rounded-xl bg-white p-6 shadow-sm">
+
+    <div className="mb-5">
+        <h2 className="text-lg font-semibold text-slate-800">
+            Units Sold by Product
+        </h2>
+
+        <p className="mt-1 text-sm text-slate-500">
+            Compare product sales for the selected date range
+        </p>
+    </div>
+
+    {productSales.length > 0 ? (
+        <div className="h-80 w-full">
+
+            <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={productSales}>
+
+                    <CartesianGrid strokeDasharray="3 3" />
+
+                    <XAxis
+                        dataKey="productName"
+                    />
+
+                    <YAxis />
+
+                    <Tooltip />
+
+                    <Bar
+                        dataKey="totalQuantitySold"
+                        fill="#14B8A6"
+                    />
+
+                </BarChart>
+            </ResponsiveContainer>
+
+        </div>
+    ) : (
+        <div className="flex h-80 items-center justify-center text-sm text-slate-500">
+            No product sales found for the selected date range.
+        </div>
+    )}
+
+</div>
 
         </div>
     );

@@ -18,3 +18,12 @@ export const getAllSales = (page, size) => {
 export const getSaleById = (id) => {
     return axios.get(`${BASE_URL}/${id}`);
 };
+
+export const getProductWiseSales = (from, to) => {
+    return axios.get(`${BASE_URL}/analysis/product-wise`, {
+        params: {
+            from,
+            to
+        }
+    });
+};
