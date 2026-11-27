@@ -1,18 +1,18 @@
-import axios from "axios"
+import api from "./api";
 
-const Base_url = "http://localhost:8080/api/analytics";
+const Base_url = "/analytics";
+
 export const getSalesSummary = (from, to) => {
-    return axios.get(`${Base_url}/summary`, {
-
-
+    return api.get(`${Base_url}/summary`, {
         params: {
-            from, to
+            from,
+            to
         }
     });
 };
 
 export const getDailySalesSummary = (from, to) => {
-    return axios.get(`${Base_url}/daily`, {
+    return api.get(`${Base_url}/daily`, {
         params: {
             from,
             to

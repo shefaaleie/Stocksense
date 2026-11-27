@@ -10,10 +10,13 @@ import {
 
 import { Link, useLocation } from "react-router-dom";
 import logo from "../assets/Logo/StockSenseeDark.png";
+import { useAuth } from "../Context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 const Sidebar = () => {
     const location = useLocation();
-
+    const { role, email, logout } = useAuth();
+    const navigate = useNavigate();
     const menuItems = [
         {
             name: "Dashboard",
@@ -24,11 +27,13 @@ const Sidebar = () => {
             name: "Categories",
             path: "/categories",
             icon: <FolderTree />,
+            roles: ["ADMIN"]
         },
         {
             name: "Products",
             path: "/products",
             icon: <Package />,
+            roles: ["ADMIN", "STAFF"]
         },
         {
             name: "Stock In",
@@ -62,9 +67,7 @@ const Sidebar = () => {
         },
     ];
     return (
-        <aside className="fixed left-0 top-0 flex h-screen w-64 flex-col bg-slate-900 text-white">
-
-            {/* Logo */}
+        <aside className="fixed left-0 top-0 flex h-screen w-64 flex-col overflow-y-auto bg-slate-900 text-white">            {/* Logo */}
             {/* Logo */}
             <div className="border-b border-slate-700 px-6 py-5 flex justify-center">
                 <img
@@ -84,29 +87,28 @@ const Sidebar = () => {
 
                 <div className="space-y-2">
 
-                    {menuItems.map((item) => {
+                   {menuItems
+    .filter(item =>
+        !Array.isArray(item.roles) || item.roles.includes(role)
+    )
+    .map((item) => {
 
-                        const isActive = location.pathname === item.path;
+                            const isActive = location.pathname === item.path;
 
-                        return (
-                            <Link
-                                key={item.path}
-                                to={item.path}
-                                className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${isActive
-                                    ? "bg-slate-700 text-white"
-                                    : "text-slate-300 hover:bg-slate-800 hover:text-white"
-                                    }`}
-                            >
-                                <span className="text-lg">
+                            return (
+                                <Link
+                                    key={item.path}
+                                    to={item.path}
+                                    className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${isActive
+                                            ? "bg-slate-700 text-white"
+                                            : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                                        }`}
+                                >
                                     {item.icon}
-                                </span>
-
-                                <span>
-                                    {item.name}
-                                </span>
-                            </Link>
-                        );
-                    })}
+                                    <span>{item.name}</span>
+                                </Link>
+                            );
+                        })}
 
                 </div>
 
@@ -115,14 +117,22 @@ const Sidebar = () => {
 
             {/* Footer */}
             <div className="border-t border-slate-700 px-6 py-4">
-                <p className="text-xs text-slate-500">
-                    StockSense
-                </p>
 
-                <p className="mt-1 text-xs text-slate-600">
-                    Inventory System
-                </p>
-            </div>
+    <p className="text-sm text-slate-300">{email}</p>
+
+    <p className="text-xs text-slate-500 mt-1">{role}</p>
+
+    <button
+        onClick={() => {
+            logout();
+            navigate("/login");
+        }}
+        className="mt-4 w-full bg-red-600 hover:bg-red-700 text-white py-2 rounded-lg"
+    >
+        Logout
+    </button>
+
+</div>
 
         </aside>
     )
