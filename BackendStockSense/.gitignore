@@ -31,3 +31,8 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Personal academic documents - do not upload
+Research work certi.*
+StockSense_Project_Report*
+stocksense ppt*.pptx

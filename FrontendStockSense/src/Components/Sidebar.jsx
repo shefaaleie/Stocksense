@@ -33,22 +33,25 @@ const Sidebar = () => {
             name: "Products",
             path: "/products",
             icon: <Package />,
-            roles: ["ADMIN", "STAFF"]
+            roles: ["ADMIN"]
         },
         {
             name: "Stock In",
             path: "/stock-in",
             icon: <PackagePlus />,
+            roles: ["ADMIN"]
         },
         {
             name: "Stock Out",
             path: "/stock-out",
             icon: <PackageMinus />,
+            roles: ["ADMIN"]
         },
         {
             name: "Stock History",
             path: "/stock-history",
             icon: <History />,
+            roles: ["ADMIN"]
         },
         {
             name: "Sales",
