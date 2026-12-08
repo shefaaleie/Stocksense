@@ -36,3 +36,6 @@ build/
 Research work certi.*
 StockSense_Project_Report*
 stocksense ppt*.pptx
+
+# Local environment configuration
+**/application-local.properties
