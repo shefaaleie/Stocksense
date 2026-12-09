@@ -9,7 +9,7 @@ import com.stocksense.dto.DashboardResponseDTO;
 import com.stocksense.service.DashboardService;
 
 
-@CrossOrigin(origins = "http://localhost:5173")
+//@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 public class DashboardController {
 

@@ -10,7 +10,7 @@ import com.stocksense.dto.StockTransactionResponseDTO;
 import com.stocksense.service.StockTransactionService;
 
 
-@CrossOrigin(origins = "http://localhost:5173")
+//@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("api/stock")
 public class StockTransactionController {

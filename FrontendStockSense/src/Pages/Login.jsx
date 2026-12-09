@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../Context/AuthContext";
+import api from "../Services/api";
 
 const Login = () => {
 
@@ -32,22 +33,12 @@ const Login = () => {
 
         try {
 
-            const response = await fetch(
-                "http://localhost:8080/api/auth/login",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(formData)
-                }
+            const response = await api.post(
+                "/auth/login",
+                formData
             );
 
-            if (!response.ok) {
-                throw new Error("Invalid email or password");
-            }
-
-            const data = await response.json();
+            const data = response.data;
 
             login(data);
 
@@ -55,7 +46,14 @@ const Login = () => {
 
         } catch (err) {
 
-            setError(err.message);
+            if (err.response) {
+                setError(
+                    err.response.data?.message ||
+                    "Invalid email or password"
+                );
+            } else {
+                setError("Unable to connect to server. Please try again.");
+            }
 
         } finally {
 

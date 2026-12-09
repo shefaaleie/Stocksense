@@ -16,7 +16,7 @@ import com.stocksense.service.SaleService;
 
 @RestController
 @RequestMapping("/api/sales")
-@CrossOrigin(origins = "http://localhost:5173")
+//@CrossOrigin(origins = "http://localhost:5173")
 public class SaleController {
 
     @Autowired

@@ -12,25 +12,21 @@ import com.stocksense.service.AnalyticsService;
 
 @RestController
 @RequestMapping("/api/analytics")
-@CrossOrigin(origins = "http://localhost:5173")
+//@CrossOrigin(origins = "http://localhost:5173")
 public class AnalyticsController {
 
-    @Autowired
-    private AnalyticsService analyticsService;
+	@Autowired
+	private AnalyticsService analyticsService;
 
-    @GetMapping("/summary")
-    public SalesSummaryDTO getSalesSummary(
-            @RequestParam LocalDate from,
-            @RequestParam LocalDate to) {
+	@GetMapping("/summary")
+	public SalesSummaryDTO getSalesSummary(@RequestParam LocalDate from, @RequestParam LocalDate to) {
 
-        return analyticsService.getSalesSummary(from, to);
-    }
+		return analyticsService.getSalesSummary(from, to);
+	}
 
-    @GetMapping("/daily")
-    public List<DailySalesSummaryDTO> getDailySalesSummary(
-            @RequestParam LocalDate from,
-            @RequestParam LocalDate to) {
+	@GetMapping("/daily")
+	public List<DailySalesSummaryDTO> getDailySalesSummary(@RequestParam LocalDate from, @RequestParam LocalDate to) {
 
-        return analyticsService.getDailySalesSummary(from, to);
-    }
+		return analyticsService.getDailySalesSummary(from, to);
+	}
 }

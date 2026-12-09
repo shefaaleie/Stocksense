@@ -9,7 +9,7 @@ import com.stocksense.dto.CategoryRequestDTO;
 import com.stocksense.dto.CategoryResponseDTO;
 import com.stocksense.service.CategoryService;
 
-@CrossOrigin(origins = "http://localhost:5173")
+//@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("api/category")
 public class CategoryController {
